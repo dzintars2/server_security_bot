@@ -1,0 +1,19 @@
+[Unit]
+Description=Server Security Bot Django admin
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=securitybot
+Group=securitybot
+WorkingDirectory=/opt/server-security-bot
+EnvironmentFile=/etc/server-security-bot.env
+ExecStart=/opt/server-security-bot/.venv/bin/gunicorn securitybot.wsgi:application --bind 127.0.0.1:8010 --workers 2 --access-logfile -
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

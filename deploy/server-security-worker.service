@@ -1,0 +1,19 @@
+[Unit]
+Description=Server Security Bot worker
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=securitybot
+Group=securitybot
+WorkingDirectory=/opt/server-security-bot
+EnvironmentFile=/etc/server-security-bot.env
+ExecStart=/opt/server-security-bot/.venv/bin/python manage.py worker --interval 10
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
