@@ -116,7 +116,8 @@ class LlmDecisionAudit(models.Model):
 
 
 class LogCursor(models.Model):
-    path = models.CharField(max_length=1024, unique=True)
+    # MySQL utf8mb4 permits at most 3072 bytes per index; 700 chars leaves margin.
+    path = models.CharField(max_length=700, unique=True)
     inode = models.BigIntegerField(default=0)
     offset = models.BigIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)

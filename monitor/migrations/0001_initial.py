@@ -88,7 +88,7 @@ class Migration(migrations.Migration):
                         verbose_name="ID",
                     ),
                 ),
-                ("path", models.CharField(max_length=1024, unique=True)),
+                ("path", models.CharField(max_length=700, unique=True)),
                 ("inode", models.BigIntegerField(default=0)),
                 ("offset", models.BigIntegerField(default=0)),
                 ("updated_at", models.DateTimeField(auto_now=True)),

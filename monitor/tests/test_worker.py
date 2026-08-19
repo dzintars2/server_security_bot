@@ -8,12 +8,15 @@ from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
-from monitor.models import Block
+from monitor.models import Block, LogCursor
 from monitor.management.commands.worker import Command
 from monitor.parsers import LogTailer
 
 
 class WorkerCommandTests(TestCase):
+    def test_log_cursor_path_fits_mysql_utf8mb4_unique_index(self):
+        self.assertLessEqual(LogCursor._meta.get_field("path").max_length * 4, 3072)
+
     def test_once_reads_access_log_and_creates_shadow_block(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "access.json"
